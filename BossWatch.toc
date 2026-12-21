@@ -2,7 +2,7 @@
 ## Title: BossWatch
 ## Notes: Custom boss target frames for WoW Retail / Midnight 12.1
 ## Author: Timikana
-## Version: 0.9.0
+## Version: 0.9.1
 ## IconTexture: Interface\Icons\Achievement_Boss_Argaloth
 ## SavedVariables: BossWatchDB
 ## AllowAddOnTableAccess: 1

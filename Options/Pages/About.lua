@@ -14,6 +14,10 @@ local function buildChangelogSection(parent, anchorWidget)
 
     -- Per-version blocks. Each entry: { version, date, lines = { ... } }
     local entries = {
+        { ver = "v0.9.1", date = "2026-12-21", lines = {
+            L["Fix (Classic Era / SoD / TBC): a boss detected through its nameplate now updates its name, health and power during combat instead of staying frozen until combat ends."],
+            L["Fix (Classic Era / SoD / TBC): combat-log reads use C_CombatLog (the old global may be missing)."],
+        }},
         { ver = "v0.9.0", date = "2026-12-21", lines = {
             L["WoW Forever support: a new TOC loads BossWatch on Forever. Forever runs the Midnight engine, so it gets the same boss frames and aura engine as Retail (boss auras visible in combat, exact source filters)."],
             L["Fix: /bossw auras no longer throws a Lua error on Retail / Forever once the aura list is exhausted."],

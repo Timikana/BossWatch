@@ -10,6 +10,8 @@ versioning per [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-21
+
 ### Fixed
 - **Classic Era / SoD / TBC Anniversary: a boss frame detected through its nameplate now updates in combat.** Name, health and power stayed frozen ("Boss 1", empty health) until combat ended: the frame filtered events on its creation-time unit instead of the slot's current unit, and the health event stayed pinned to that creation-time unit.
 - Classic Era / SoD / TBC: combat-log reads go through `C_CombatLog.GetCurrentEventInfo` (the old global is only a deprecated alias that may be missing).
