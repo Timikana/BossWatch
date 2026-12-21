@@ -26,7 +26,7 @@ function O.Pages.auras(page)
     -- unreliable. On 12.1+ the AuraContainer engine evaluates these filters
     -- SECURE-SIDE against the real data, so they're exact again — only show
     -- the (!) warning when the engine is NOT available (12.0 clients).
-    local isRetailMidnight = (_G.WOW_PROJECT_ID == _G.WOW_PROJECT_MAINLINE)
+    local isRetailMidnight = BossW.IS_MODERN_CLIENT
         and not (BossW.AuraEngine and BossW.AuraEngine.IsSupported())
     local labelMine    = L["Only mine"]
     local labelNotMine = L["Hide mine"]

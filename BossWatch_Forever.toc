@@ -1,0 +1,56 @@
+## Interface: 16001
+## Title: BossWatch
+## Notes: Custom boss target frames for WoW Forever
+## Author: Timikana
+## Version: 0.9.0
+## IconTexture: Interface\Icons\Achievement_Boss_Argaloth
+## SavedVariables: BossWatchDB
+## AllowAddOnTableAccess: 1
+## X-Curse-Project-ID: 1535856
+## X-Wago-ID: mKODekGx
+
+# Libs
+Libs\LibStub\LibStub.lua
+Libs\CallbackHandler-1.0\CallbackHandler-1.0.xml
+Libs\LibSharedMedia-3.0\LibSharedMedia-3.0.xml
+Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
+Libs\LibDBIcon-1.0\LibDBIcon-1.0.lua
+
+# Core
+BossWatch.lua
+
+# Locales
+Locales\enUS.lua
+Locales\frFR.lua
+Locales\deDE.lua
+Locales\esES.lua
+Locales\itIT.lua
+Locales\ptBR.lua
+
+# Frames
+# SlotProvider MUST load before Boss/CastBar/Auras (they capture BossW.MAX_BOSS
+# as an upvalue and call BossW.SlotProvider:GetUnit() instead of building
+# "boss"..i themselves). On Vanilla/SoD, BossWatch-Vanilla.toc loads
+# Frames\SodSlotProvider.lua AFTER this to override the trivial provider.
+Frames\SlotProvider.lua
+Frames\AuraEngine.lua
+Frames\Boss.lua
+Frames\CastBar.lua
+Frames\Auras.lua
+
+# Options panel
+# Load order matters:
+#   1. Widgets.lua first — defines widget factories on BossW.Options
+#   2. Panel.lua — defines section system + harness; aliases factories from O
+#   3. Pages/*.lua — page builders, register into BossW.Options.Pages
+Options\Widgets.lua
+Options\Panel.lua
+Options\Pages\Layout.lua
+Options\Pages\Bars.lua
+Options\Pages\Cast.lua
+Options\Pages\Text.lua
+Options\Pages\Raid.lua
+Options\Pages\Auras.lua
+Options\Pages\Profiles.lua
+Options\Pages\About.lua
+Options\Pages\SoD.lua

@@ -27,5 +27,6 @@ ignore:
   - logo.png
   - CLAUDE.md
   - CHANGELOG.md
+  - CHANGELOG-EN.md
   - .pkgmeta
   - scripts

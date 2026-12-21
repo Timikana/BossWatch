@@ -10,6 +10,19 @@ versioning per [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-21
+
+### Added
+- **WoW Forever support.** A new TOC (`BossWatch_Forever.toc`, Interface 16001) loads BossWatch on Forever. Forever runs the Midnight engine: same boss frames as Retail and the same AuraContainer aura engine (boss auras visible in combat, exact source filters). A banner flags that the Forever build is not yet encounter-tested.
+
+### Fixed
+- `/bossw auras` no longer throws a Lua error on Retail / Forever once the aura list is exhausted.
+- Profile import no longer overwrites the global `setfenv` (could taint other addons).
+- Panel banners show "(!)" instead of "⚠", which is missing from the game font.
+
+### Changed
+- TOC Interface versions aligned with the live builds: Retail 12.1.7 (120107), TBC Anniversary 2.5.6 (20506), Classic Era 1.15.9 (11509).
+
 ## [0.8.9] - 2026-08-29
 
 ### Fixed
