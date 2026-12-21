@@ -524,6 +524,8 @@ local function build()
     -- Classic build banner — only visible on non-retail clients.
     -- Message differs between MoP/Cata/Wrath/TBC (still uses boss1..5 unit IDs
     -- natively) and Classic Era / SoD (boss1..5 don't exist — see SoD tab).
+    -- WoW Forever runs the Retail engine but is not yet encounter-tested,
+    -- so it gets its own banner instead of the "Classic build" one.
     if WOW_PROJECT_ID and WOW_PROJECT_MAINLINE and WOW_PROJECT_ID ~= WOW_PROJECT_MAINLINE then
         local banner = panel:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
         -- Anchored LEFT (not centered TOP) so it doesn't run under the
@@ -534,11 +536,15 @@ local function build()
         banner:SetJustifyH("LEFT")
         banner:SetTextColor(1, 0.82, 0)
         local msg
-        if BossW._sodMode then
+        if BossW.IS_FOREVER then
+            msg = L["⚠ WoW Forever build — not yet tested in encounters, please report bugs."]
+        elseif BossW._sodMode then
             msg = L["⚠ Classic Era / SoD build — bosses are detected via target + nameplates (see the Classic / SoD tab). Report bugs!"]
         else
             msg = L["⚠ Classic build — UI not fully tested in encounters yet, please report bugs."]
         end
+        -- "⚠" (U+26A0) is missing from the game font: show "(!)" instead.
+        msg = msg:gsub("⚠", "(!)")
         banner:SetText("|cffffd100" .. msg .. "|r")
     end
 

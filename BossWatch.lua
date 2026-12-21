@@ -3,6 +3,13 @@ local addonName, BossW = ...
 -- Expose the addon table globally for /dump and external access.
 _G[addonName] = BossW
 
+-- Client flavor. WoW Forever (WOW_PROJECT_CAMELOT, Interface 16xxx) runs the
+-- Midnight engine: Mainline boss frames, boss1..5, secret values, 12.1 aura
+-- sealing and AuraContainer. Code that gates on "Retail" must use
+-- IS_MODERN_CLIENT, not WOW_PROJECT_ID == WOW_PROJECT_MAINLINE.
+BossW.IS_FOREVER = (_G.WOW_PROJECT_CAMELOT ~= nil and _G.WOW_PROJECT_ID == _G.WOW_PROJECT_CAMELOT)
+BossW.IS_MODERN_CLIENT = (_G.WOW_PROJECT_ID == _G.WOW_PROJECT_MAINLINE) or BossW.IS_FOREVER
+
 BossW.MAX_BOSS = 5
 BossW.BossFrames = {}
 BossW.BossContainer = nil
@@ -326,8 +333,10 @@ function BossW:ImportProfile(text, newName, overwrite)
     if not body or body == "" then return false, "decode failed" end
     local fn, err = (loadstring or load)(body, "import", "t", {})
     if not fn then return false, tostring(err) end
-    setfenv = setfenv or function() end
-    pcall(setfenv, fn, {})
+    -- Sandbox the chunk (Lua 5.1 ignores load's env arg). Never assign the
+    -- global setfenv: writing a Blizzard global taints it client-wide.
+    local sfe = _G.setfenv
+    if sfe then pcall(sfe, fn, {}) end
     local ok, profile = pcall(fn)
     if not ok or type(profile) ~= "table" then return false, "invalid table" end
     if not newName or newName == "" then return false, "missing name" end
@@ -526,8 +535,11 @@ local function _dumpAura(unit, i, filter)
         -- 12.1+: index-based aura reads throw while auras are secret.
         local ok, d = pcall(C_UnitAuras.GetAuraDataByIndex, unit, i, filter)
         data = ok and d or nil
+        -- Modern clients have no UnitAura global: nil here = end of list.
+        if not data then return false end
     end
     if not data then
+        if not UnitAura then return false end
         local name, icon, count, _, duration, expiration, caster = UnitAura(unit, i, filter)
         if not name then return false end
         data = {

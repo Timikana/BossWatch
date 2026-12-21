@@ -14,6 +14,12 @@ local function buildChangelogSection(parent, anchorWidget)
 
     -- Per-version blocks. Each entry: { version, date, lines = { ... } }
     local entries = {
+        { ver = "v0.9.0", date = "2026-12-21", lines = {
+            L["WoW Forever support: a new TOC loads BossWatch on Forever. Forever runs the Midnight engine, so it gets the same boss frames and aura engine as Retail (boss auras visible in combat, exact source filters)."],
+            L["Fix: /bossw auras no longer throws a Lua error on Retail / Forever once the aura list is exhausted."],
+            L["Fix: profile import no longer overwrites the global setfenv (could taint other addons)."],
+            L["TOC Interface versions updated to the live builds (Retail 12.1.7, TBC Anniversary 2.5.6, Classic Era 1.15.9)."],
+        }},
         { ver = "v0.8.0", date = "2026-05-18", lines = {
             L["Support Classic Era / Season of Discovery. A third TOC ships in the package and detects elite enemies via target + nameplates (boss1..5 unit IDs don't exist on Vanilla). New 'Classic / SoD' tab in the options for detection filters and capacity. Enable enemy nameplates (Ctrl-V) for the auto-detection to work."],
             L["Hotfix: taint cascade in EditMode (cf v0.7.9)."],

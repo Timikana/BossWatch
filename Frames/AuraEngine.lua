@@ -52,7 +52,9 @@ local supported = nil
 local function probeSupported()
     if InCombatLockdown and InCombatLockdown() then return nil end
     local toc = select(4, GetBuildInfo())
-    if type(toc) ~= "number" or toc < 120100 then return false end
+    -- Retail 12.1+ seals aura reads in combat. Forever (Interface 16xxx) runs
+    -- the same Midnight engine, so its low toc number must not exclude it.
+    if not BossW.IS_FOREVER and (type(toc) ~= "number" or toc < 120100) then return false end
     if not (AuraUtil and AuraUtil.IsValidFilterString) then return false end
     local ok, c = pcall(CreateFrame, "AuraContainer", nil, UIParent,
                         "CustomAuraContainerTemplate")
