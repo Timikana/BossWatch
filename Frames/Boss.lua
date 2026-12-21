@@ -1039,11 +1039,15 @@ local function CreateBossFrame(index)
     f:RegisterEvent("UNIT_PORTRAIT_UPDATE")
     f:RegisterEvent("UNIT_TARGETABLE_CHANGED")
     f:RegisterEvent("RAID_TARGET_UPDATE")
-    f:RegisterUnitEvent("UNIT_HEALTH", unit)
+    -- SoD/Era/TBC: the slot's unit token changes at runtime (nameplateN), so
+    -- UNIT_HEALTH must stay a global registration — a unit-filtered one would
+    -- stay pinned to the creation-time token ("none") and never fire.
+    if not BossW._sodMode then f:RegisterUnitEvent("UNIT_HEALTH", unit) end
     f:SetScript("OnEvent", function(self, event, eUnit)
         if event == "RAID_TARGET_UPDATE" then BossW.UpdateRaidTargetIcon(self); return end
-        if event == "UNIT_TARGETABLE_CHANGED" and eUnit == unit then UpdateFrame(self); return end
-        if eUnit ~= unit then return end
+        -- Compare against the CURRENT unit (self.unit), not the creation-time
+        -- one: SoD slots re-point frames to new nameplate tokens.
+        if eUnit ~= self.unit then return end
         UpdateFrame(self)
     end)
 
@@ -1112,6 +1116,9 @@ function BossW:EnsureCreated()
             if f.castBar and BossW.ClearCast then BossW.ClearCast(f) end
             -- Auras: force a refresh against the new unit.
             if newUnit and BossW.UpdateAuras then BossW.UpdateAuras(f) end
+            -- Name / health / power / portrait of the new mob right away
+            -- (otherwise stale until the next RefreshAll, i.e. combat end).
+            UpdateFrame(f)
         end)
     end
 end

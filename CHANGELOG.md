@@ -6,6 +6,10 @@ versionnage selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Corrigé
+- **Classic Era / SoD / TBC Anniversary : le cadre d'un boss détecté par sa barre de nom se met enfin à jour en combat.** Le nom, la vie et la puissance restaient figés (« Boss 1 », vie vide) jusqu'à la fin du combat : le cadre filtrait les événements sur l'unité de départ au lieu de l'unité du slot, et l'événement de vie restait accroché à cette unité de départ.
+- Classic Era / SoD / TBC : la lecture du journal de combat passe par `C_CombatLog.GetCurrentEventInfo` (l'ancienne globale n'est qu'un alias déprécié qui peut être absent).
+
 ## [0.9.0] - 2026-12-21
 
 ### Ajouté

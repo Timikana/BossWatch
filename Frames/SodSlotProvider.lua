@@ -229,7 +229,11 @@ ev:SetScript("OnEvent", function(_, event, arg1, ...)
     elseif event == "UPDATE_MOUSEOVER_UNIT" then
         _assign("mouseover")
     elseif event == "COMBAT_LOG_EVENT_UNFILTERED" then
-        local _, sub, _, _, _, _, _, destGUID = CombatLogGetCurrentEventInfo()
+        -- C_CombatLog is the real API; the global is only a deprecated alias
+        -- (Blizzard_DeprecatedCombatLog) that may not be loaded.
+        local getInfo = (C_CombatLog and C_CombatLog.GetCurrentEventInfo) or CombatLogGetCurrentEventInfo
+        if not getInfo then return end
+        local _, sub, _, _, _, _, _, destGUID = getInfo()
         if sub == "UNIT_DIED" or sub == "PARTY_KILL" then
             _releaseByGUID(destGUID)
         end
