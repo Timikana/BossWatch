@@ -90,33 +90,32 @@ if __name__ == "__main__":
         with urllib.request.urlopen(req) as r:
             return r.status
 
-    # 1) FR — canonical CHANGELOG.md
-    fr_body = subprocess.check_output(
-        ["bash", "scripts/extract_changelog.sh", extract_key]
-    ).decode("utf-8").strip()
-    if fr_body:
-        print("Discord FR:", post_one(f"BossWatch v{version}{label}", fr_body))
-    else:
-        print("warning: no FR body found for", extract_key, file=sys.stderr)
-
-    # 2) EN — parallel mirror at CHANGELOG-EN.md (script accepts a path arg
-    # via an environment override, but extract_changelog.sh currently
-    # hardcodes CHANGELOG.md — so we read+filter inline here).
-    en_body = ""
-    if os.path.exists("CHANGELOG-EN.md"):
+    def extract_block(path, key):
+        """Body of the `## [key]` block (header excluded), read in Python:
+        on Windows `bash` resolves to WSL's System32\\bash.exe, not Git Bash."""
+        if not os.path.exists(path):
+            return ""
         capture, lines = False, []
-        for ln in open("CHANGELOG-EN.md", encoding="utf-8"):
+        for ln in open(path, encoding="utf-8"):
             if ln.startswith("## ["):
-                # Header line — match by version key inside brackets.
-                inside = ln.split("[", 1)[1].split("]", 1)[0]
-                if inside == extract_key:
+                if ln.split("[", 1)[1].split("]", 1)[0] == key:
                     capture = True; continue
                 if capture:
                     break
                 continue
             if capture:
                 lines.append(ln.rstrip("\n"))
-        en_body = "\n".join(lines).strip()
+        return "\n".join(lines).strip()
+
+    # 1) FR — canonical CHANGELOG.md
+    fr_body = extract_block("CHANGELOG.md", extract_key)
+    if fr_body:
+        print("Discord FR:", post_one(f"BossWatch v{version}{label}", fr_body))
+    else:
+        print("warning: no FR body found for", extract_key, file=sys.stderr)
+
+    # 2) EN — parallel mirror at CHANGELOG-EN.md
+    en_body = extract_block("CHANGELOG-EN.md", extract_key)
 
     if en_body:
         print("Discord EN:", post_one(f"BossWatch v{version}{label} (English)", en_body))
